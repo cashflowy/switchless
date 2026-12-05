@@ -1,23 +1,38 @@
 'use client'
 import React from 'react';
-import {Input,FormLabel, FormControl } from '@mui/joy';
+import { Input, FormLabel, FormControl } from '@mui/joy';
 // import { FormControl } from '@mui/base/FormControl';
-export default function TextField({name,defaultValue,placeholder,label,required,type,step,endDecorator,startDecorator,disabled,hidden,onBlur}){
+export default function TextField({ 
+	name, 
+	defaultValue, 
+	placeholder, 
+	label, 
+	required, 
+	type, 
+	step, 
+	endDecorator, 
+	startDecorator, 
+	disabled, 
+	hidden, 
+	onBlur,
+	onChange,
+	value, 
+}) {
 	var number_sx = {
-		textAlign:'right',
-		'& input': { 
-			textAlign: 'right' 
-		} 
+		textAlign: 'right',
+		'& input': {
+			textAlign: 'right'
+		}
 	}
-	return(
+	return (
 		<FormControl
-		required={required}
-		disabled={disabled}
-		hidden={hidden}
+			required={required}
+			disabled={disabled}
+			hidden={hidden}
 		>
-		<FormLabel sx={{
-			margin: 0
-		}}>{label}</FormLabel>
+			<FormLabel sx={{
+				margin: 0
+			}}>{label}</FormLabel>
 			<Input
 				type={type}
 				name={name}
@@ -27,7 +42,8 @@ export default function TextField({name,defaultValue,placeholder,label,required,
 				endDecorator={endDecorator}
 				placeholder={placeholder}
 				onBlur={onBlur}
-				sx={type=='number'? number_sx : {}}
+				onChange={onChange}
+				sx={type == 'number' ? number_sx : {}}
 			/>
 			{/*<FormHelperText>Please enter a name</FormHelperText>*/}
 		</FormControl>
