@@ -12,10 +12,10 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Setup Node.js
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v4
       with:
         node-version: '20'  # or your preferred Node.js version
 
@@ -36,7 +36,6 @@ jobs:
         ssh -i private_key -o StrictHostKeyChecking=no ${USER}@${HOST} '
           cd ~/switchless &&
           git pull &&
-          sudo env "PATH=$PATH" npm install -g patch-package &&
           npm ci --production &&
           pm2 restart switchless ||
           pm2 start "npx http-server storybook-static -c 3600 -t 30 --cors -d -g -b -y -p 6006" --name switchless --exp-backoff-restart-delay=100
